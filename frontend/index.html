@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASD Dark Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-box">🧠</div>
+                <h2>ASD Data</h2>
+                <div class="menu-collapse">≡</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-item active" data-target="dashboard-section">
+                    <span class="nav-icon">⊞</span>
+                    <span class="nav-label">Dashboard</span>
+                </div>
+                <div class="nav-item" data-target="timeseries-section">
+                    <span class="nav-icon">📉</span>
+                    <span class="nav-label">Time Series</span>
+                </div>
+                <div class="nav-item" data-target="engineering-section">
+                    <span class="nav-icon">⚙</span>
+                    <span class="nav-label">Transformation</span>
+                </div>
+                <div class="nav-item" data-target="explorer-section">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Data Explorer</span>
+                </div>
+                <div class="nav-item" data-target="rules-section">
+                    <span class="nav-icon">🔗</span>
+                    <span class="nav-label">Association Rules</span>
+                </div>
+                <div class="nav-item" data-target="pca-section">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">PCA & Clustering</span>
+                </div>
+                <div class="nav-item" data-target="models-section">
+                    <span class="nav-icon">🤖</span>
+                    <span class="nav-label">Prediction Models</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Filter Bar -->
+            <div class="top-filter-bar">
+                <div class="filter-group">
+                    <span class="filter-icon">⚙</span> Filters
+                    <select class="dark-select">
+                        <option>All Cohorts</option>
+                    </select>
+                    <select class="dark-select">
+                        <option>All Ages</option>
+                    </select>
+                    <div class="date-input">dd-mm-yyyy <span>📅</span></div>
+                    <div class="date-input">dd-mm-yyyy <span>📅</span></div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <!-- Top Stats Row -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-title">Total Patients</div>
+                        <div class="stat-value" id="stat-patients">1,985</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Features Analyzed</div>
+                        <div class="stat-value" id="stat-features">28</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Avg Qchat Score</div>
+                        <div class="stat-value" id="stat-qchat">0.00</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">ASD Positive Rate</div>
+                        <div class="stat-value" id="stat-asdrate">0%</div>
+                    </div>
+                </div>
+
+                <!-- Middle Charts Row -->
+                <div class="charts-row">
+                    <!-- Line Chart -->
+                    <div class="chart-card large">
+                        <h3 class="card-title">Age vs Score Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="mainTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Bar Chart -->
+                    <div class="chart-card">
+                        <h3 class="card-title">Trait Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="charts-row">
+                    <!-- Data Overview Table -->
+                    <div class="chart-card large">
+                        <h3 class="card-title" style="display:flex; justify-content:space-between;">
+                            <span>Dataset Preview</span>
+                            <span id="dataset-shape" style="font-size:14px; color:var(--text-muted)"></span>
+                        </h3>
+                        <div class="table-container">
+                            <table class="dark-table" id="data-preview-table">
+                                <thead>
+                                    <!-- Populated dynamically -->
+                                    <tr>
+                                        <th>Loading data...</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Time Series Section (Enhanced Controls) -->
+            <section id="timeseries-section" class="content-section">
+                <!-- Header mimicking screenshot 2 -->
+                <div class="ts-header-card">
+                    <h2>Time Series Analysis (Enhanced Controls)</h2>
+                    <p>Analyze patient admission and volume trends with customizable smoothing techniques.</p>
+
+                    <div class="ts-controls-row">
+                        <div class="ts-control-group">
+                            <label>📅 Date Range</label>
+                            <div style="display:flex; gap:10px;">
+                                <div class="date-input">dd-mm-yyyy <span>📅</span></div>
+                                <div class="date-input">dd-mm-yyyy <span>📅</span></div>
+                            </div>
+                        </div>
+                        <div class="ts-control-group">
+                            <label>📊 Select Metric</label>
+                            <select class="dark-select block">
+                                <option>Monthly Admission Rate</option>
+                                <option>Avg Qchat Score</option>
+                            </select>
+                        </div>
+                        <div class="ts-control-group">
+                            <label>⚙ Smoothing Method</label>
+                            <select class="dark-select block" id="smooth-select">
+                                <option value="none">None</option>
+                                <option value="moving">Moving Average</option>
+                            </select>
+                        </div>
+                        <div class="ts-control-group">
+                            <div style="display:flex; justify-content:space-between;">
+                                <label>↔ Window Size: <span id="win-display" style="color:#5e5ce6">3</span></label>
+                            </div>
+                            <input type="range" class="dark-slider" id="win-slider" min="3" max="7" step="2" value="3">
+                            <div class="slider-ticks"><span>3</span><span>5</span><span>7</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Large TS Chart -->
+                <div class="chart-card full-width">
+                    <div class="ts-legend">
+                        <span class="leg-item"><span class="box orig"></span> Original Rate</span>
+                        <span class="leg-item"><span class="box curr"></span> Smoothed Rate</span>
+                    </div>
+                    <div class="chart-container large-height">
+                        <canvas id="tsEnhancedChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other Sections -->
+            <section id="engineering-section" class="content-section">
+                <h1 class="page-title">Transformation & Feature Engineering</h1>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Automated Data Pipeline Steps Applied:</p>
+                <div class="stats-row" style="grid-template-columns: 1fr 1fr 1fr;">
+                    <div class="chart-card">
+                        <h3 class="card-title" style="color:var(--cyan)">Data Cleaning</h3>
+                        <ul style="color:var(--text-muted); padding-left:20px; font-size:14px; line-height:1.8;">
+                            <li>Removed duplicate rows</li>
+                            <li>Dropped patient identifiers (CASE_NO_PATIENT'S)</li>
+                            <li>Imputed numeric NaN with Medians</li>
+                            <li>Imputed categorical NaN with Modes</li>
+                        </ul>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="card-title" style="color:var(--yellow)">Feature Engineering</h3>
+                        <ul style="color:var(--text-muted); padding-left:20px; font-size:14px; line-height:1.8;">
+                            <li>Data Binning (Age into categories internally)</li>
+                            <li>Label Encoding mapping 'Yes'/'No' to 1/0</li>
+                            <li>Data Normalization (StandardScaler applied)</li>
+                            <li>Target Variable ('ASD_traits') isolation</li>
+                        </ul>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="card-title" style="color:var(--pink)">Feature Selection</h3>
+                        <p style="color:var(--text-muted); font-size:13px; margin-bottom:10px;">Chi-Square Importance
+                            Scores</p>
+                        <div class="table-container" style="max-height: 250px; overflow-y:auto;">
+                            <table class="dark-table" id="feature-importance-table">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Chi2 Score</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">Loading scores...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Explorer Section (PowerBI style) -->
+            <section id="explorer-section" class="content-section">
+                <h1 class="page-title">Interactive Data Explorer</h1>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Drag and drop fields to dynamically generate
+                    charts.</p>
+
+                <div class="explorer-container">
+                    <!-- Fields Sidebar -->
+                    <div class="explorer-fields">
+                        <h3 style="margin-bottom:15px; font-size:16px;">Fields</h3>
+                        <div class="fields-list" id="draggable-fields-container">
+                            <div style="color:var(--text-muted); font-size:13px;">Loading fields...</div>
+                        </div>
+                    </div>
+
+                    <!-- Chart Configuration Area -->
+                    <div class="explorer-workbench">
+                        <!-- Drop Zones -->
+                        <div class="drop-zones-row">
+                            <div class="zone-box">
+                                <label>X-Axis (Category)</label>
+                                <div class="drop-zone" id="zone-x" data-axis="x">
+                                    <span class="placeholder">Drop field here</span>
+                                </div>
+                            </div>
+                            <div class="zone-box">
+                                <label>Y-Axis (Value)</label>
+                                <div class="drop-zone" id="zone-y" data-axis="y">
+                                    <span class="placeholder">Drop field here</span>
+                                </div>
+                            </div>
+                            <div class="zone-box">
+                                <label>Aggregation</label>
+                                <select class="dark-select block" id="explorer-agg">
+                                    <option value="mean">Mean / Average</option>
+                                    <option value="sum">Sum</option>
+                                    <option value="count">Count (Rows)</option>
+                                </select>
+                            </div>
+                            <div class="zone-box" style="display:flex; align-items:flex-end;">
+                                <button class="st-button" id="build-chart-btn" style="width:100%;">Build Chart</button>
+                            </div>
+                        </div>
+
+                        <!-- Explorer Chart Canvas -->
+                        <div class="chart-card" style="margin-top:20px; height: 500px;">
+                            <div class="chart-container" style="height:100%;">
+                                <canvas id="explorerDynamicChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rules-section" class="content-section">
+                <h1 class="page-title">Association Rules Detailed Explorer</h1>
+                <div class="ts-header-card">
+                    <h2>Association Rule Metrics</h2>
+                    <p>Discover if-then relationships using Market Basket Analysis principles.</p>
+                    <div class="ts-controls-row">
+                        <div class="ts-control-group">
+                            <label>⚙ Algorithm</label>
+                            <select class="dark-select block" id="algo-select">
+                                <option value="FP-Growth">FP-Growth (Fast)</option>
+                                <option value="Apriori">Apriori</option>
+                            </select>
+                        </div>
+                        <div class="ts-control-group">
+                            <label>Minimum Support: <span id="support-val-display"
+                                    style="color:var(--cyan)">0.05</span></label>
+                            <input type="range" class="dark-slider" id="support-slider" min="0.01" max="0.5" step="0.01"
+                                value="0.05">
+                        </div>
+                        <div class="ts-control-group">
+                            <label>Minimum Confidence: <span id="conf-val-display"
+                                    style="color:var(--pink)">0.50</span></label>
+                            <input type="range" class="dark-slider" id="conf-slider" min="0.1" max="1.0" step="0.01"
+                                value="0.50">
+                        </div>
+                    </div>
+                    <button class="st-button" id="generate-rules-btn" style="margin-top:20px;">Generate Rules
+                        Data</button>
+                </div>
+                <!-- Rules Table Extends Top 5 -->
+                <div class="chart-card full-width" style="margin-top: 20px;">
+                    <h3>Association Rules Scatter Plot</h3>
+                    <p style="color:var(--text-muted); font-size:13px; margin-bottom:15px;">X-axis: Support, Y-axis:
+                        Confidence, Bubble Size: Lift</p>
+                    <div class="chart-container" style="height:400px; margin-bottom: 30px;">
+                        <canvas id="rulesScatterChart"></canvas>
+                    </div>
+
+                    <h3>Rule Details Table</h3>
+                    <div class="table-container" style="max-height: 400px; overflow-y:auto;">
+                        <table class="dark-table" id="detailed-rules-table">
+                            <thead>
+                                <tr>
+                                    <th>Antecedents (If)</th>
+                                    <th>Consequents (Then)</th>
+                                    <th>Support</th>
+                                    <th>Confidence</th>
+                                    <th>Lift</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" style="text-align:center">Click generate to load detailed rules.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pca-section" class="content-section">
+                <h1 class="page-title">Dimensionality Reduction & Clustering</h1>
+                <p style="color:var(--text-muted); margin-bottom:20px;">PCA maps high-dimensional data, while K-Means
+                    clustering discovers inherent groupings.</p>
+                <div class="charts-row">
+                    <!-- K-Means Clustering Plot -->
+                    <div class="chart-card large">
+                        <h3>K-Means Clusters in 2D Space</h3>
+                        <div class="chart-container" style="height:400px"><canvas id="clusterChart"></canvas></div>
+                    </div>
+                    <!-- PCA Explanation -->
+                    <div class="chart-card" id="pca-variance-box">
+                        <h3 style="color:var(--cyan)">Variance Explained</h3>
+                        <p style="margin-top:20px;">Loading PCA data...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="models-section" class="content-section">
+                <h1 class="page-title">Prediction Models Evaluation</h1>
+
+                <!-- Regression Metrics -->
+                <div class="ts-header-card" style="margin-bottom:20px;">
+                    <h2>Linear Regression Analysis</h2>
+                    <p style="color:var(--text-muted); margin-bottom:15px;">Target: Qchat_10_Score prediction</p>
+                    <div class="stats-row" id="regression-metrics-container">
+                        <div style="color: var(--text-muted);">Loading Regression Metrics...</div>
+                    </div>
+                </div>
+
+                <h2 style="font-size:20px; margin-bottom:15px;">Classification Models (Target: ASD_traits)</h2>
+                <div id="models-container" class="stats-row" style="grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <!-- Content injected by JS -->
+                    <div style="color: var(--text-muted);">Loading Evaluation Metrics...</div>
+                </div>
+
+                <h2 style="font-size:20px; margin-bottom:15px; margin-top:40px;">Interactive Model Sandbox</h2>
+                <p style="color:var(--text-muted); margin-bottom:20px;">Test out the 5 models with custom inputs.
+                    Unspecified fields will use dataset base averages.</p>
+
+                <div class="chart-card" style="margin-bottom:30px;">
+                    <div style="display:flex; gap:15px; margin-bottom:20px; align-items:center;">
+                        <select class="dark-select" id="predict-model-select" style="width:250px;">
+                            <option value="decision_tree">Decision Tree Classification</option>
+                            <option value="naive_bayes">Naive Bayes Classification</option>
+                            <option value="knn">K-Nearest Neighbors (KNN)</option>
+                            <option value="linear_regression">Linear Regression (predicts Qchat_10_Score)</option>
+                            <option value="kmeans">K-Means Clustering (predicts Cluster)</option>
+                        </select>
+                        <button class="st-button" id="run-prediction-btn">Run Prediction</button>
+                        <div id="prediction-result"
+                            style="font-size:16px; color:var(--cyan); margin-left: 20px; display:none;">
+                            <strong>Prediction:</strong> <span id="pred-val" style="color:#fff;">...</span>
+                        </div>
+                    </div>
+
+                    <div style="color:var(--text-muted); font-size:13px; margin-bottom:15px;">Adjust the features below.
+                        Leave as default to predict an 'average' patient.</div>
+                    <div id="prediction-form-container"
+                        style="display:grid; grid-template-columns: repeat(4, 1fr); gap:15px; max-height:400px; overflow-y:auto; padding-right:10px;">
+                        <div style="color:var(--text-muted)">Loading feature inputs...</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

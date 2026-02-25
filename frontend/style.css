@@ -1,0 +1,476 @@
+/* --- eCommerce Dark Theme --- */
+:root {
+    --bg-main: #151521;
+    --bg-sidebar: #1e1e2d;
+    --bg-card: #20202e;
+    /* slightly lighter than sidebar */
+
+    --text-main: #ffffff;
+    --text-muted: #a1a1b5;
+
+    --primary: #5e5ce6;
+    /* vivid purple/blue */
+    --primary-light: #7371fa;
+    --border: rgba(255, 255, 255, 0.08);
+
+    --cyan: #32d4e5;
+    --pink: #ff4b8b;
+    --yellow: #f8b849;
+    --green: #2ecc71;
+
+    --font: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    overflow: hidden;
+    /* App container handles scroll */
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 15px;
+}
+
+.logo-box {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.sidebar-header h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-main);
+    flex-grow: 1;
+}
+
+.menu-collapse {
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.sidebar-nav {
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.nav-item:hover {
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    background-color: var(--primary);
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* Top Filter Bar */
+.top-filter-bar {
+    height: 70px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    background-color: var(--bg-main);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.dark-select {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 6px;
+    outline: none;
+    appearance: none;
+    /* removes native arrow to rely on pseudo/BG if wanted */
+}
+
+.date-input {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+/* Sections */
+.content-section {
+    display: none;
+    padding: 30px;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* Dashboard Cards */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.stat-title {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    color: var(--text-main);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.charts-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.charts-row:nth-child(3) {
+    grid-template-columns: 1fr 2fr;
+}
+
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.chart-card.full-width {
+    width: 100%;
+}
+
+.card-title {
+    color: var(--text-main);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    position: relative;
+    height: 250px;
+    width: 100%;
+}
+
+.chart-container.large-height {
+    height: 400px;
+}
+
+/* Table */
+.dark-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.dark-table th {
+    text-align: left;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dark-table td {
+    color: var(--text-muted);
+    font-size: 13px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dark-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Time Series Specific view */
+.ts-header-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.ts-header-card h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.ts-header-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.ts-controls-row {
+    display: flex;
+    gap: 30px;
+}
+
+.ts-control-group {
+    flex: 1;
+}
+
+.ts-control-group label {
+    display: block;
+    color: var(--text-main);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.dark-select.block {
+    width: 100%;
+}
+
+.dark-slider {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    outline: none;
+    opacity: 0.9;
+    transition: opacity .2s;
+    margin-bottom: 8px;
+}
+
+.dark-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--cyan);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-ticks {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 0 5px;
+}
+
+.ts-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.leg-item .box {
+    width: 30px;
+    height: 6px;
+    border-radius: 3px;
+}
+
+.leg-item .box.orig {
+    border: 2px dashed var(--primary-light);
+    background: transparent;
+}
+
+.leg-item .box.curr {
+    background: var(--cyan);
+}
+
+.page-title {
+    color: var(--text-main);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.st-button {
+    background: var(--primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* --- PowerBI-Like Explorer CSS --- */
+.explorer-container {
+    display: flex;
+    gap: 20px;
+    height: calc(100vh - 200px);
+}
+
+.explorer-fields {
+    width: 250px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 6px var(--shadow-color);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.fields-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.draggable-pill {
+    background: #2a2a35;
+    border: 1px solid #3f3f4e;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: grab;
+    font-size: 13px;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.draggable-pill:hover {
+    background: #363645;
+    border-color: var(--cyan);
+}
+
+.draggable-pill:active {
+    cursor: grabbing;
+}
+
+.explorer-workbench {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.drop-zones-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 150px;
+    gap: 15px;
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.zone-box label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.drop-zone {
+    background: #1e1e2d;
+    border: 2px dashed #3f3f4e;
+    border-radius: 8px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    padding: 4px 10px;
+    transition: all 0.3s ease;
+}
+
+.drop-zone .placeholder {
+    color: #6c6c80;
+    font-size: 13px;
+}
+
+.drop-zone.dragover {
+    background: rgba(50, 212, 229, 0.1);
+    border-color: var(--cyan);
+}
+
+.drop-zone .draggable-pill {
+    margin: 0;
+    width: 100%;
+}
